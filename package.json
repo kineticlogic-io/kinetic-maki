@@ -1,0 +1,38 @@
+{
+  "name": "@kineticlogic/kinetic-maki",
+  "version": "0.4.2",
+  "private": true,
+  "description": "Point symbols for crisis monitoring, aviation, weather and nautical maps.",
+  "license": "CC0-1.0",
+  "author": "kineticlogic.io <admin@kineticlogic.io>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kineticlogic-io/kinetic-maki.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "validate": "node scripts/validate.js",
+    "typecheck": "tsc -p site",
+    "build": "vite build --config site/vite.config.js site",
+    "build:preview": "npm run build -- --mode preview",
+    "build:arcgis": "node --disable-warning=ExperimentalWarning scripts/arcgis.js",
+    "dev": "vite --config site/vite.config.js site",
+    "check": "npm run validate && npm run typecheck && npm run build && npm run build:arcgis"
+  },
+  "devDependencies": {
+    "@fontsource/montserrat": "^5.3.1",
+    "@fontsource/oswald": "^5.3.1",
+    "@kineticlogic/staresdk": "^0.3.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "clipper-lib": "^6.4.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-icons": "^5.7.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  }
+}
