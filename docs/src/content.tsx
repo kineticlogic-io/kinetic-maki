@@ -15,12 +15,27 @@ function H2({ id }: { id: string }) {
   return <h2 id={id} className="guide-heading">{title}</h2>
 }
 
+/** The row of symbols at the top of the overview. media/overview.png in the README shows the same ones. */
+const SHOWCASE = [
+  'conflict_security/explosion', 'humanitarian/refugee_camp', 'emergency_medical/hospital', 'humanitarian/aid_delivery', 'aircraft/boeing_737', 'vehicles/tank_m1', 'vehicles/fire_engine_side',
+  'ships/container_ship_side', 'ships/arleigh_burke_side', 'faa_charting/heliport_towered', 'aviation_weather/tropical_storm', 'noaa_nautical_chart/anchorage',
+]
+
 function Overview() {
   return (
     <>
       <h1>Map symbols anyone can read</h1>
       <p className="lede">Point symbols for intelligence reports, conflict tracking and humanitarian monitoring, made for decision
         makers who may not know military symbology.</p>
+      <div className="showcase">
+        {SHOWCASE.map(file => SYMBOLS.find(s => s.file === `symbols/${file}.svg`)).map(s => s && <Sym key={s.id} s={s} size={PX_PER_METRE[s.coll] ? 64 : 54} />)}
+      </div>
+      <H2 id="start-here" />
+      <div className="cards">
+        <a className="card" href={hrefOf('getting-started')}><strong>Getting started</strong><span>Copy a symbol, put it on a web map and turn it to its heading.</span></a>
+        <a className="card" href={hrefOf('getting-started', 'arcgis')}><strong>ArcGIS Pro</strong><span>Add every symbol at once with the style file.</span></a>
+        <a className="card" href={hrefOf('sources-and-license')}><strong>Sources and license</strong><span>Where each symbol comes from, and what you may do with it.</span></a>
+      </div>
       <H2 id="symbol-sets" />
       <div className="cards">
         {COLLECTIONS.map(c => (
@@ -30,16 +45,11 @@ function Overview() {
           </a>
         ))}
       </div>
-      <H2 id="start-here" />
-      <div className="cards">
-        <a className="card" href={hrefOf('getting-started')}><strong>Getting started</strong><span>Copy a symbol, put it on a web map and turn aircraft, vehicles and ships to their heading.</span></a>
-        <a className="card" href={hrefOf('sources-and-license')}><strong>Sources and license</strong><span>The documents behind the chart symbols, and the CC0 license.</span></a>
-      </div>
       <H2 id="at-a-glance" />
       <div className="table-wrap"><table><tbody>
         <tr><td>Symbols</td><td>{SYMBOLS.length} point symbols: {COLLECTIONS.map(c => `${SYMBOLS.filter(s => s.coll === c.id).length} ${c.title.replace(/^[A-Z](?=[a-z])/, l => l.toLowerCase())}`).join(', ')}</td></tr>
         <tr><td>Format</td><td>SVG. Crisis and chart symbols use a 15 by 15 grid, and aircraft, vehicles and ships are drawn in metres</td></tr>
-        <tr><td>Works with</td><td>Any map or tool that shows SVG images</td></tr>
+        <tr><td>Works with</td><td>MapLibre GL, Leaflet, deck.gl, ArcGIS Pro and anything else that shows SVG images</td></tr>
         <tr><td>License</td><td>CC0 1.0: free to use, change and share. A few symbols need <a href={hrefOf('sources-and-license', 'notices')}>a notice kept with them</a></td></tr>
       </tbody></table></div>
     </>
@@ -80,6 +90,9 @@ function GettingStarted() {
       <p>Aircraft, vehicles and ships seen from above point north, so a heading in degrees turns them the right way. Balloons, and vehicles and ships
         whose name ends in <code>_side</code>, are drawn from the side and should stay upright.</p>
       <pre><code>{ROTATE}</code></pre>
+      <H2 id="arcgis" />
+      <p>Each <a href={`${REPO}/releases`}>release</a> has a <code>kinetic-maki.stylx</code> file for ArcGIS Pro 3.2 or later. In Pro, choose
+        <b>Insert &gt; Styles &gt; Add &gt; Add Style</b> and pick the file. The symbols then appear in the Symbology gallery.</p>
       <H2 id="badge" />
       <p>Crisis and conflict files hold only the shape, in black. This guide shows them in white on a rounded <code>#1f4e79</code> square,
         which keeps them clear on any base map. Add the square in your own style if you want the same look.</p>

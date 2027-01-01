@@ -1,13 +1,17 @@
 {
   "name": "@kineticlogic/kinetic-maki",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "private": true,
   "description": "Point symbols for crisis monitoring, aviation, weather and nautical maps.",
   "license": "CC0-1.0",
   "author": "kineticlogic.io <admin@kineticlogic.io>",
+  "homepage": "https://kineticlogic-io.github.io/kinetic-maki/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/kineticlogic-io/kinetic-maki.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kineticlogic-io/kinetic-maki/issues"
   },
   "type": "module",
   "engines": {
@@ -15,12 +19,13 @@
   },
   "scripts": {
     "validate": "node scripts/validate.js",
-    "typecheck": "tsc -p site",
-    "build": "vite build --config site/vite.config.js site",
-    "build:preview": "npm run build -- --mode preview",
+    "typecheck": "tsc -p docs",
+    "docs": "vite build --config docs/vite.config.js",
+    "docs:dev": "vite --config docs/vite.config.js",
+    "docs:preview": "vite build --config docs/vite.config.js --mode preview",
     "build:arcgis": "node --disable-warning=ExperimentalWarning scripts/arcgis.js",
-    "dev": "vite --config site/vite.config.js site",
-    "check": "npm run validate && npm run typecheck && npm run build && npm run build:arcgis"
+    "check": "npm run validate && npm run typecheck && npm run build:arcgis",
+    "check:generated": "node scripts/check-generated.js"
   },
   "devDependencies": {
     "@fontsource/montserrat": "^5.3.1",

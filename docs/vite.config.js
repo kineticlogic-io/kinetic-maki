@@ -1,4 +1,7 @@
-import { readdirSync, readFileSync } from 'node:fs'
+// Builds the guide for GitHub Pages from docs/src/ into docs/: npm run docs
+//
+// docs/*.html and docs/assets/ are generated. Edit docs/src/ and rebuild.
+import { readdirSync, readFileSync, rmSync } from 'node:fs'
 import { defineConfig } from 'vite'
 import { ROOT, siteSymbols } from '../scripts/catalog.js'
 
@@ -20,18 +23,29 @@ const THEME = `(function () {
 const theme = { name: 'theme', transformIndexHtml: () => [{ tag: 'script', children: THEME, injectTo: 'head' }] }
 
 const { version } = JSON.parse(readFileSync(`${ROOT}package.json`, 'utf8'))
-const pages = readdirSync(`${ROOT}site`).filter(f => f.endsWith('.html'))
+const DOCS = `${ROOT}docs`
+const pages = readdirSync(`${DOCS}/src`).filter(f => f.endsWith('.html'))
+
+/** docs/ also holds the sources, so only the previous build is cleared. */
+const clean = {
+  name: 'clean-docs', apply: 'build',
+  buildStart() {
+    rmSync(`${DOCS}/assets`, { recursive: true, force: true })
+    for (const f of pages) rmSync(`${DOCS}/${f}`, { force: true })
+  },
+}
 
 // `--mode preview` builds the whole guide into one HTML file whose pages are reached by hash.
 export default defineConfig(({ mode }) => ({
-  plugins: [symbols, theme],
+  root: `${DOCS}/src`,
+  plugins: [symbols, theme, ...(mode === 'preview' ? [] : [clean])],
   define: { __VERSION__: JSON.stringify(version) },
   esbuild: { jsx: 'automatic' },
   base: './',
   build: {
-    outDir: mode === 'preview' ? 'dist-preview' : 'dist', emptyOutDir: true, chunkSizeWarningLimit: 4000, assetsInlineLimit: 0,
+    outDir: mode === 'preview' ? `${ROOT}dist-preview` : DOCS, emptyOutDir: mode === 'preview', chunkSizeWarningLimit: 4000, assetsInlineLimit: 0,
     rollupOptions: {
-      input: (mode === 'preview' ? ['index.html'] : pages).map(f => `${ROOT}site/${f}`),
+      input: (mode === 'preview' ? ['index.html'] : pages).map(f => `${DOCS}/src/${f}`),
       onwarn(w, warn) { if (w.code !== 'MODULE_LEVEL_DIRECTIVE') warn(w) },
     },
   },
