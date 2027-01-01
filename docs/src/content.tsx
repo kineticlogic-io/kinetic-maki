@@ -93,9 +93,9 @@ function GettingStarted() {
       <H2 id="arcgis" />
       <p>Each <a href={`${REPO}/releases`}>release</a> has a <code>kinetic-maki.stylx</code> file for ArcGIS Pro 3.2 or later. In Pro, choose
         <b>Insert &gt; Styles &gt; Add &gt; Add Style</b> and pick the file. The symbols then appear in the Symbology gallery.</p>
-      <H2 id="badge" />
-      <p>Crisis and conflict files hold only the shape, in black. This guide shows them in white on a rounded <code>#1f4e79</code> square,
-        which keeps them clear on any base map. Motion events sit on a circle of the same color instead. Add the shape in your own style if you want the same look.</p>
+      <H2 id="backgrounds" />
+      <p>Every file holds the symbol alone. The blue squares and circles in this guide are only for display. Crisis, conflict and motion event
+        symbols are plain shapes, black unless you color them, so you can stack them on a background of your own.</p>
     </>
   )
 }

@@ -4,7 +4,7 @@ import { GROUND, type MapSymbol } from './data'
 /** Outlined sets are drawn in metres, each at its own scale. */
 export const PX_PER_METRE: Partial<Record<string, number>> = { aircraft: 1.15, vehicles: 5.2, ships: 0.21 }
 
-/** A symbol at a pixel size, on the ground it is made for: a blue badge, chart paper, or a map tone for outlined symbols. */
+/** A symbol at a pixel size, on a ground that is only for display: a blue badge, chart paper, or a map tone for outlined symbols. */
 export const Sym = memo(function Sym({ s, size }: { s: MapSymbol; size: number }) {
   const outlined = PX_PER_METRE[s.coll] !== undefined
   const round = s.coll === 'motion'
