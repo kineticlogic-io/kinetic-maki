@@ -19,7 +19,7 @@ people making decisions may not know military symbology.
 ## Why kinetic-maki
 
 - **Readable without training.** Plain shapes show what something is, such as a hospital, a tank or a ferry.
-- **Broad coverage.** 534 point symbols in seven sets, from refugee camps to FAA and NOAA chart symbols.
+- **Broad coverage.** 552 point symbols in eight sets, from refugee camps to FAA and NOAA chart symbols.
 - **Traceable.** Every chart symbol, aircraft, vehicle and ship cites the document, model or photo it was drawn from.
 - **Made for moving tracks.** Aircraft, vehicles and ships have top views that turn with their heading.
 - **Nothing to install.** Each symbol is one small SVG file, and there is a style file for ArcGIS Pro.
@@ -29,6 +29,7 @@ people making decisions may not know military symbology.
 | Set | Symbols | What it covers |
 |---|---|---|
 | [Crisis and conflict](https://kineticlogic-io.github.io/kinetic-maki/crisis-and-conflict.html) | 74 | Attacks, hazards, aid, health, government, transport and utilities |
+| [Motion events](https://kineticlogic-io.github.io/kinetic-maki/motion-events.html) | 18 | Starts, stops, turns, speed changes, areas, meetings and collisions |
 | [Aircraft](https://kineticlogic-io.github.io/kinetic-maki/aircraft.html) | 69 | Airliners, military aircraft, helicopters, drones and balloons |
 | [Vehicles](https://kineticlogic-io.github.io/kinetic-maki/vehicles.html) | 57 | Armor, missiles, trucks, and civilian and emergency vehicles |
 | [Ships](https://kineticlogic-io.github.io/kinetic-maki/ships.html) | 90 | Civilian ships, Chinese and US warships, and submarines |
@@ -87,6 +88,7 @@ share the style from Pro as a web style.
 
 - **Crisis and conflict** files hold only the shape, in black. The guide shows them in white on a rounded blue
   (`#1f4e79`) badge, which stays clear on any base map.
+- **Motion events** work the same way, on a blue circle. Each is one bold shape that stays clear at 16 pixels.
 - **Aircraft, vehicles and ships** seen from above point north, so a heading in degrees turns them the right way. Files
   ending in `_side` are side views and stay upright.
 - **Outline and body** are separate paths in those three sets, `id="outline"` first, so you can color each one.

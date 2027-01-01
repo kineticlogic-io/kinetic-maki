@@ -30,6 +30,7 @@ What a symbol needs depends on its set:
 - **Aircraft, vehicles and ships** are measured from real drawings, models or photos that allow it. Draw one unit as one metre,
   front to the north from above and to the left from the side. Use two paths, the outline first with `id="outline"`, then the body.
 - **Crisis and conflict symbols** are our own designs: solid shapes on a 15 × 15 grid that are clear at 30 pixels.
+- **Motion events** are our own designs too: one bold shape each, clear in a 16-pixel circle.
 
 ## Guidelines
 
