@@ -99,3 +99,11 @@ POSSIBILITY OF SUCH DAMAGE.
 [Shahed-136-335-250draw.svg](https://commons.wikimedia.org/wiki/File:Shahed-136-335-250draw.svg) by Alexpl, used under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We reduced it to an outline and a solid shape.
 Alexpl does not endorse this project.
+
+## The guide
+
+The built guide in `docs/` bundles packages that keep their own licenses. The main ones are
+[stareSDK](https://github.com/kineticlogic-io/stareSDK), [React](https://github.com/facebook/react) and
+[react-icons](https://github.com/react-icons/react-icons) under the MIT License, and the
+[Montserrat](https://github.com/JulietaUla/Montserrat) and [Oswald](https://github.com/googlefonts/OswaldFont) fonts under
+the [SIL Open Font License 1.1](https://openfontlicense.org/). `package-lock.json` lists them all.

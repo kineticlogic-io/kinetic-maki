@@ -10,10 +10,10 @@ const symbolPages: GuidePage[] = COLLECTIONS.map(c => ({
 }))
 
 export const PAGES: GuidePage[] = [
-  { id: 'index', title: 'Overview', sections: [{ id: 'symbol-sets', title: 'Symbols' }, { id: 'start-here', title: 'Start here' }, { id: 'at-a-glance', title: 'At a glance' }] },
+  { id: 'index', title: 'Overview', sections: [{ id: 'start-here', title: 'Start here' }, { id: 'symbol-sets', title: 'Symbols' }, { id: 'at-a-glance', title: 'At a glance' }] },
   { id: 'getting-started', title: 'Getting started', sections: [
     { id: 'get-a-symbol', title: 'Get a symbol' }, { id: 'put-it-on-a-map', title: 'Put it on a map' },
-    { id: 'turn-symbols', title: 'Turn symbols to their heading' }, { id: 'badge', title: 'The blue badge' }] },
+    { id: 'turn-symbols', title: 'Turn symbols to their heading' }, { id: 'arcgis', title: 'Use them in ArcGIS Pro' }, { id: 'badge', title: 'The blue badge' }] },
   ...symbolPages,
   { id: 'sources-and-license', title: 'Sources and license', sections: [
     { id: 'documents', title: 'Documents' }, { id: 'choices', title: 'Choices the sources leave open' }, { id: 'license', title: 'License' }, { id: 'notices', title: 'Notices' }, { id: 'share', title: 'Share your project' }] },

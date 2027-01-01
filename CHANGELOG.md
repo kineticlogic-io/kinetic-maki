@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.3
+
+- The guide is now built into `docs/`, ready for https://kineticlogic-io.github.io/kinetic-maki/, and its overview opens with a row of symbols.
+- A new README, and CONTRIBUTING.md for the working steps.
+- The icon moved from `icon/` to `assets/icon/`.
+
 ## 0.4.2
 
 - The farm tractor, Arleigh Burke, San Antonio, Houbei and the eight named submarines are redrawn from public sources.
