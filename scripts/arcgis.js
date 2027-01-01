@@ -8,12 +8,14 @@ import { elementsOf, readCatalog, readSvg, ROOT } from './catalog.js'
 import { rings } from './geometry.js'
 
 const SETS = {
-  crisis: 'Crisis and conflict', aircraft: 'Aircraft', vehicles: 'Vehicles', ships: 'Ships', faa: 'FAA charting', weather: 'Aviation weather', noaa: 'NOAA nautical chart',
+  crisis: 'Crisis and conflict', motion: 'Motion events', aircraft: 'Aircraft', vehicles: 'Vehicles', ships: 'Ships', faa: 'FAA charting', weather: 'Aviation weather', noaa: 'NOAA nautical chart',
 }
 /** Points per drawing unit. Aircraft share one scale, and so do vehicles and ships, so their relative sizes show. */
 const SCALE = { aircraft: 2 / 3, vehicles: 3.9, ships: 0.15 }
 const SIZE = 18 // points, for symbols on the 15 x 15 grid
-const BADGE = { color: '#1f4e79', ink: '#ffffff', pad: 0.17, radius: 0.24 } // as the guide draws it, in symbol sizes
+const BADGE = { color: '#1f4e79', ink: '#ffffff' }
+/** The sets drawn on a badge, as the guide draws it, in symbol sizes. Motion events sit on a circle. */
+const BADGES = { crisis: { pad: 0.17, radius: 0.24 }, motion: { pad: 0.28, radius: 0.78 } }
 
 const rgb = hex => {
   const full = hex.length === 4 ? [...hex.slice(1)].map(c => c + c).join('') : hex.slice(1)
@@ -67,9 +69,10 @@ export function itemsOf(entry) {
     key: id, name: entry.label, category: `${set}: ${entry.group}`,
     tags: [...new Set([set, entry.group, ...entry.tags, ...(outlined ? ['outline'] : [])])].join(';'), symbol: point(layers),
   }
-  if (entry.collection !== 'crisis' || drawn.some(e => e.fill)) return [item]
+  const shape = BADGES[entry.collection]
+  if (!shape || drawn.some(e => e.fill)) return [item]
 
-  const pad = BADGE.pad * height, r = BADGE.radius * height, w = width + pad, h = height + pad
+  const pad = shape.pad * height, r = shape.radius * height, w = width + pad, h = height + pad
   const square = `M${r - pad} ${-pad}H${w - r}A${r} ${r} 0 0 1 ${w} ${r - pad}V${h - r}A${r} ${r} 0 0 1 ${w - r} ${h}H${r - pad}A${r} ${r} 0 0 1 ${-pad} ${h - r}V${r - pad}A${r} ${r} 0 0 1 ${r - pad} ${-pad}Z`
   const wide = { xmin: -pad, ymin: -pad, xmax: w, ymax: h }
   const badgeSize = Number((size * (h + pad) / height).toFixed(2))

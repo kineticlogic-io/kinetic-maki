@@ -48,7 +48,7 @@ function Overview() {
       <H2 id="at-a-glance" />
       <div className="table-wrap"><table><tbody>
         <tr><td>Symbols</td><td>{SYMBOLS.length} point symbols: {COLLECTIONS.map(c => `${SYMBOLS.filter(s => s.coll === c.id).length} ${c.title.replace(/^[A-Z](?=[a-z])/, l => l.toLowerCase())}`).join(', ')}</td></tr>
-        <tr><td>Format</td><td>SVG. Crisis and chart symbols use a 15 by 15 grid, and aircraft, vehicles and ships are drawn in metres</td></tr>
+        <tr><td>Format</td><td>SVG. Crisis, motion event and chart symbols use a 15 by 15 grid, and aircraft, vehicles and ships are drawn in metres</td></tr>
         <tr><td>Works with</td><td>MapLibre GL, Leaflet, deck.gl, ArcGIS Pro and anything else that shows SVG images</td></tr>
         <tr><td>License</td><td>CC0 1.0: free to use, change and share. A few symbols need <a href={hrefOf('sources-and-license', 'notices')}>a notice kept with them</a></td></tr>
       </tbody></table></div>
@@ -95,7 +95,7 @@ function GettingStarted() {
         <b>Insert &gt; Styles &gt; Add &gt; Add Style</b> and pick the file. The symbols then appear in the Symbology gallery.</p>
       <H2 id="badge" />
       <p>Crisis and conflict files hold only the shape, in black. This guide shows them in white on a rounded <code>#1f4e79</code> square,
-        which keeps them clear on any base map. Add the square in your own style if you want the same look.</p>
+        which keeps them clear on any base map. Motion events sit on a circle of the same color instead. Add the shape in your own style if you want the same look.</p>
     </>
   )
 }
