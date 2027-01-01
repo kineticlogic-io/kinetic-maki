@@ -2,7 +2,8 @@
 
 ## 0.5.0
 
-- 18 motion event symbols: start, stop, stop-and-go, speeding up, slowing down, turns, U-turns, entering, inside and leaving an area, crossing a tripwire, meeting, convoy, collision, lost from view and reconnaissance. They have their own page in the guide, and the guide and the ArcGIS Pro style show them on a blue circle.
+- 18 motion event symbols: start, stop, stop-and-go, speeding up, slowing down, turns, U-turns, entering, inside and leaving an area, crossing a tripwire, meeting, convoy, collision, lost from view and reconnaissance. They have their own page in the guide.
+- The ArcGIS Pro style holds each symbol once, with no background. The copies on a blue square are gone.
 
 ## 0.4.3
 

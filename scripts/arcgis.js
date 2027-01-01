@@ -13,9 +13,6 @@ const SETS = {
 /** Points per drawing unit. Aircraft share one scale, and so do vehicles and ships, so their relative sizes show. */
 const SCALE = { aircraft: 2 / 3, vehicles: 3.9, ships: 0.15 }
 const SIZE = 18 // points, for symbols on the 15 x 15 grid
-const BADGE = { color: '#1f4e79', ink: '#ffffff' }
-/** The sets drawn on a badge, as the guide draws it, in symbol sizes. Motion events sit on a circle. */
-const BADGES = { crisis: { pad: 0.17, radius: 0.24 }, motion: { pad: 0.28, radius: 0.78 } }
 
 const rgb = hex => {
   const full = hex.length === 4 ? [...hex.slice(1)].map(c => c + c).join('') : hex.slice(1)
@@ -39,8 +36,8 @@ const layer = (name, shapes, color, frame, size, colorLocked) => ({
 /** CIM draws the first layer on top, SVG the last. */
 const point = layers => ({ type: 'CIMPointSymbol', symbolLayers: layers.toReversed(), haloSize: 1, scaleX: 1, angleAlignment: 'Display' })
 
-/** The style items for one catalog entry. */
-export function itemsOf(entry) {
+/** The style item for one catalog entry: the symbol alone, with no background. */
+export function itemOf(entry) {
   const svg = readSvg(entry.file)
   const [, width, height] = /viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(svg).map(Number)
   const drawn = elementsOf(svg).map(e => ({ ...e, rings: rings(e.d, e.evenodd, height) }))
@@ -65,22 +62,10 @@ export function itemsOf(entry) {
 
   const set = SETS[entry.collection] ?? entry.collection
   const id = `${entry.collection}/${basename(entry.file, '.svg')}`
-  const item = {
+  return {
     key: id, name: entry.label, category: `${set}: ${entry.group}`,
     tags: [...new Set([set, entry.group, ...entry.tags, ...(outlined ? ['outline'] : [])])].join(';'), symbol: point(layers),
   }
-  const shape = BADGES[entry.collection]
-  if (!shape || drawn.some(e => e.fill)) return [item]
-
-  const pad = shape.pad * height, r = shape.radius * height, w = width + pad, h = height + pad
-  const square = `M${r - pad} ${-pad}H${w - r}A${r} ${r} 0 0 1 ${w} ${r - pad}V${h - r}A${r} ${r} 0 0 1 ${w - r} ${h}H${r - pad}A${r} ${r} 0 0 1 ${-pad} ${h - r}V${r - pad}A${r} ${r} 0 0 1 ${r - pad} ${-pad}Z`
-  const wide = { xmin: -pad, ymin: -pad, xmax: w, ymax: h }
-  const badgeSize = Number((size * (h + pad) / height).toFixed(2))
-  const badge = point([
-    layer('badge', [rings(square, false, height)], BADGE.color, wide, badgeSize, false),
-    layer('symbol', drawn.map(e => e.rings), BADGE.ink, wide, badgeSize, true),
-  ])
-  return [{ ...item, key: `${id}/badge`, category: `${set}, blue badge: ${entry.group}`, tags: `${item.tags};badge`, symbol: badge }, item]
 }
 
 // The tables and settings of a style saved by ArcGIS Pro 3.2.
@@ -118,9 +103,9 @@ const addClass = add('CLASSES', 'ID,NAME'), addMeta = add('meta', 'key,value'), 
 CLASSES.forEach((name, i) => addClass.run(i + 1, name))
 for (const [key, value] of Object.entries(META)) addMeta.run(key, value)
 add('BINARY_CLASSES', 'ID,NAME').run(1, 'GLB')
-const catalog = readCatalog(), items = catalog.flatMap(itemsOf)
+const catalog = readCatalog(), items = catalog.map(itemOf)
 for (const i of items) addItem.run(POINT_SYMBOL, i.category, i.name, i.tags, JSON.stringify(i.symbol), i.key)
 db.exec('COMMIT')
 db.close()
 renameSync(`${file}.tmp`, file)
-console.log(`${file.slice(ROOT.length)}: ${items.length} items from ${catalog.length} symbols`)
+console.log(`${file.slice(ROOT.length)}: ${items.length} symbols`)

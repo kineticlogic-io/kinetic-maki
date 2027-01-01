@@ -86,9 +86,8 @@ share the style from Pro as a web style.
 
 ## Reading the symbols
 
-- **Crisis and conflict** files hold only the shape, in black. The guide shows them in white on a rounded blue
-  (`#1f4e79`) badge, which stays clear on any base map.
-- **Motion events** work the same way, on a blue circle. Each is one bold shape that stays clear at 16 pixels.
+- **Crisis and conflict** and **motion events** are plain black shapes with no background, so you can
+  color them and stack them on your own. The blue squares and circles in the guide are only for display.
 - **Aircraft, vehicles and ships** seen from above point north, so a heading in degrees turns them the right way. Files
   ending in `_side` are side views and stay upright.
 - **Outline and body** are separate paths in those three sets, `id="outline"` first, so you can color each one.
