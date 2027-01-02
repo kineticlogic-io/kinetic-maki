@@ -19,7 +19,7 @@ people making decisions may not know military symbology.
 ## Why kinetic-maki
 
 - **Readable without training.** Plain shapes show what something is, such as a hospital, a tank or a ferry.
-- **Broad coverage.** 552 point symbols in eight sets, from refugee camps to FAA and NOAA chart symbols.
+- **Broad coverage.** 554 point symbols in eight sets, from refugee camps to FAA and NOAA chart symbols.
 - **Traceable.** Every chart symbol, aircraft, vehicle and ship cites the document, model or photo it was drawn from.
 - **Made for moving tracks.** Aircraft, vehicles and ships have top views that turn with their heading.
 - **Nothing to install.** Each symbol is one small SVG file, and there is a style file for ArcGIS Pro.
@@ -30,7 +30,7 @@ people making decisions may not know military symbology.
 |---|---|---|
 | [Crisis and conflict](https://kineticlogic-io.github.io/kinetic-maki/crisis-and-conflict.html) | 74 | Attacks, hazards, aid, health, government, transport and utilities |
 | [Motion events](https://kineticlogic-io.github.io/kinetic-maki/motion-events.html) | 18 | Starts, stops, turns, speed changes, areas, meetings and collisions |
-| [Aircraft](https://kineticlogic-io.github.io/kinetic-maki/aircraft.html) | 69 | Airliners, military aircraft, helicopters, drones and balloons |
+| [Aircraft](https://kineticlogic-io.github.io/kinetic-maki/aircraft.html) | 71 | Airliners, military aircraft, helicopters, drones and balloons |
 | [Vehicles](https://kineticlogic-io.github.io/kinetic-maki/vehicles.html) | 57 | Armor, missiles, trucks, and civilian and emergency vehicles |
 | [Ships](https://kineticlogic-io.github.io/kinetic-maki/ships.html) | 90 | Civilian ships, Chinese and US warships, and submarines |
 | [FAA charting](https://kineticlogic-io.github.io/kinetic-maki/faa-charting.html) | 66 | Airports, radio beacons, obstructions and air activity |

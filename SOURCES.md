@@ -8,7 +8,7 @@ license notices and credits that some sources ask for.
 | FAA charting | [IAC 2 charting specifications, 21 October 2026](https://www.faa.gov/air_traffic/flight_info/aeronav/iac/media/IAC2/IAC-2-21OCT2026-complete.pdf) and the [Aeronautical Chart Users' Guide, 9 July 2026](https://aeronav.faa.gov/user_guide/cug-complete_20260709.pdf) |
 | Aviation weather | [Aviation Weather Handbook, FAA-H-8083-28B](https://www.faa.gov/sites/faa.gov/files/FAA-H-8083-28B.pdf). The dust storm symbol is from FAA AC 00-45H, which was cancelled in 2022 |
 | NOAA nautical chart | [U.S. Chart No. 1, 13th edition](https://nauticalcharts.noaa.gov/publications/us-chart-1.html), using the electronic chart version of a symbol where there is one |
-| Aircraft | Top-view drawings and published dimensions from manufacturers, NASA Dryden and US Army TC 3-01.80 |
+| Aircraft | Top-view drawings and published dimensions from manufacturers, NASA Dryden, US Army TC 3-01.80 and the US Navy |
 | Vehicles | Published dimensions, manufacturer drawings, US Army manuals, the Worldwide Equipment Guide, and the [Savage model library](https://savage.nps.edu/Savage/) of the Naval Postgraduate School |
 | Ships | US Office of Naval Intelligence recognition guides, US Navy photos and plans, the Savage model library, and published satellite photos, drawings and dimensions. All were used for measuring only |
 

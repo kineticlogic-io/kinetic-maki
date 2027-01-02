@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.0
+
+- Two aircraft symbols: the ATR 72 and the E-2 Hawkeye.
+
 ## 0.5.0
 
 - 18 motion event symbols: start, stop, stop-and-go, speeding up, slowing down, turns, U-turns, entering, inside and leaving an area, crossing a tripwire, meeting, convoy, collision, lost from view and reconnaissance. They have their own page in the guide.
